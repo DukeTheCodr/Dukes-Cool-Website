@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="A customizable cybersecurity portfolio and about-me page.">
+  <title>Duke // Cyber Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand-mark" id="brand-mark">D</span>
+      <span id="brand-name">DUKE.EXE</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#about">01 // ABOUT</a>
+      <a href="#journey">02 // JOURNEY</a>
+      <a href="#interests">03 // INTERESTS</a>
+    </nav>
+    <button class="icon-button" id="menu-button" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> SYSTEM STATUS: LEARNING</p>
+        <h1><span id="hello-line">HELLO, I'M</span><br><strong id="hero-name">DUKE.</strong></h1>
+        <p class="role-line" id="role-line">CYBERSECURITY STUDENT <span>&amp;</span> CREATOR</p>
+        <p class="hero-intro" id="hero-intro">Exploring the systems beneath the surface, learning to break, secure, and build better technology.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#journey">EXPLORE MY JOURNEY <span>↗</span></a>
+          <a class="text-button" href="#about">MORE ABOUT ME <span>↓</span></a>
+        </div>
+      </div>
+
+      <div class="terminal-card" aria-label="Cybersecurity profile terminal">
+        <div class="terminal-header">
+          <span class="window-dot red"></span><span class="window-dot yellow"></span><span class="window-dot green"></span>
+          <span>profile.sh</span>
+          <span class="terminal-live">● LIVE</span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="prompt">duke@cyber:~$</span> whoami</p>
+          <p class="terminal-output" id="terminal-name">Duke</p>
+          <p><span class="prompt">duke@cyber:~$</span> cat focus.txt</p>
+          <ul class="focus-list" id="focus-list"></ul>
+          <p><span class="prompt">duke@cyber:~$</span> <span class="typing-cursor"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Areas of interest">
+      <div class="marquee-track" id="marquee-track"></div>
+    </section>
+
+    <section class="about section-shell" id="about">
+      <div class="section-heading">
+        <p>01 // ABOUT</p>
+        <h2>BEHIND THE<br><span>SCREEN.</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="profile-panel">
+          <div class="profile-grid" aria-hidden="true"></div>
+          <div class="profile-sigil" id="profile-sigil">D</div>
+          <div class="profile-coordinate">LAT 0.000 / LNG 0.000</div>
+        </div>
+        <div class="about-copy">
+          <p class="lead" id="about-lead">I’m curious about how technology works—and what happens when it doesn’t.</p>
+          <p id="about-body">Cybersecurity gives me a way to turn curiosity into practical skills. I’m currently learning the fundamentals, building projects, and developing the habits needed to think critically about systems and security.</p>
+          <div class="stat-grid" id="stat-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey section-shell" id="journey">
+      <div class="section-heading horizontal">
+        <div>
+          <p>02 // JOURNEY</p>
+          <h2>CURRENT<br><span>DIRECTORY.</span></h2>
+        </div>
+        <p class="section-note">Follow the process.<br>Document the progress.</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="interests section-shell" id="interests">
+      <div class="section-heading">
+        <p>03 // INTERESTS</p>
+        <h2>OFFLINE<br><span>&amp; ONLINE.</span></h2>
+      </div>
+      <div class="interest-grid" id="interest-grid"></div>
+    </section>
+
+    <section class="contact section-shell" id="contact">
+      <p class="eyebrow"><span class="status-dot"></span> OPEN CHANNEL</p>
+      <h2 id="contact-heading">LET'S MAKE<br>SOMETHING <span>SECURE.</span></h2>
+      <a class="primary-button large" id="contact-link" href="mailto:hello@example.com">START A CONVERSATION <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> <span id="footer-name">DUKE</span></p>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
