@@ -1,20 +1,10 @@
 # Dukes-Cool-Website
 
-A responsive, tech-inspired personal website for Duke's cybersecurity journey. It uses plain HTML, CSS, and JavaScript, so it can be hosted anywhere or embedded in Google Sites.
+A one-file, responsive cybersecurity portfolio page.
 
-## Customize
-
-Open `script.js` and edit the `profile` object near the top:
-
-- `name`, `role`, `intro`, and `email`
-- `aboutLead` and `aboutBody`
-- `focus`, `marquee`, and `stats`
-- `journey` timeline entries
-- `interests` cards
+The complete page is in `index.html`. All HTML, CSS, and JavaScript are embedded in that one file, so it can be previewed or uploaded to a compatible HTML host.
 
 ## Preview
-
-From this repository folder, run:
 
 ```bash
 python3 -m http.server 8000
@@ -22,24 +12,17 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-## Publish with GitHub Pages
-
-1. Merge or keep the `build/cyber-about-site` branch.
-2. Open **Settings → Pages** in GitHub.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select `main` (or your chosen branch) and `/ (root)`.
-5. Save. Your public URL will appear in the Pages section.
-
 ## Put it in Google Sites
 
-1. Publish the site with GitHub Pages or another public HTTPS host.
-2. Open Google Sites and choose a page.
-3. Select **Embed → Embed code**.
-4. Paste:
+Google Sites does not allow uploading a standalone HTML file directly. Host `index.html` using GitHub Pages or another public HTTPS host, then embed it:
+
+1. Publish this branch with GitHub Pages under **Settings → Pages**.
+2. In Google Sites, choose **Embed → Embed code**.
+3. Paste:
 
 ```html
 <iframe
-  src="YOUR_GITHUB_PAGES_URL"
+  src="YOUR_PUBLIC_INDEX_URL"
   width="100%"
   height="800"
   style="border:0"
@@ -47,6 +30,4 @@ Then open `http://localhost:8000`.
 </iframe>
 ```
 
-5. Replace `YOUR_GITHUB_PAGES_URL` with your published URL and publish the Google Site.
-
-> Google Sites may block or restrict some third-party embeds. An HTTPS public URL is required.
+4. Replace `YOUR_PUBLIC_INDEX_URL` with the HTTPS URL for `index.html` and publish the Google Site.
