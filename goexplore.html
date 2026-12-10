@@ -1,1 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="Welcome to Duke's website. Pick a page and explore.">
+  <title>Welcome — Duke's Cool Website</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07110f;
+      --panel: #0c1916;
+      --ink: #e4f7eb;
+      --muted: #91aa9c;
+      --green: #83f2a6;
+      --line: rgba(168, 255, 208, .16);
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 75% 12%, rgba(74, 173, 112, .13), transparent 34rem), var(--bg);
+      font-family: var(--sans);
+    }
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(rgba(134, 255, 188, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(134, 255, 188, .025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      content: "";
+      mask-image: linear-gradient(to bottom, #000, transparent 85%);
+      pointer-events: none;
+    }
+    a { color: inherit; }
+    .page { width: min(1050px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font: 600 12px var(--mono); letter-spacing: .1em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--green); color: var(--green); }
+    .top-note { color: var(--muted); font: 10px var(--mono); letter-spacing: .09em; }
+    .hero { padding: clamp(72px, 13vh, 132px) 0 80px; }
+    .eyebrow { color: var(--green); font: 11px var(--mono); letter-spacing: .16em; }
+    .dot { display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    h1 { max-width: 850px; margin: 26px 0 24px; font-size: clamp(54px, 10vw, 112px); line-height: .9; letter-spacing: -.075em; }
+    h1 span { color: var(--green); }
+    .intro { max-width: 570px; color: var(--muted); font-size: clamp(16px, 2vw, 19px); line-height: 1.75; }
+    .button {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 26px;
+      margin-top: 21px;
+      padding: 0 19px;
+      border: 1px solid var(--green);
+      color: var(--bg);
+      background: var(--green);
+      font: 700 11px var(--mono);
+      letter-spacing: .06em;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #adffc5; }
+    .button:focus-visible, a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .button span { font-size: 17px; }
+    .explore { padding: 30px 0 78px; border-top: 1px solid var(--line); }
+    .section-label { margin: 0 0 22px; color: var(--green); font: 11px var(--mono); letter-spacing: .14em; }
+    .explore h2 { margin: 0; font-size: clamp(28px, 5vw, 46px); letter-spacing: -.045em; }
+    .explore-copy { max-width: 630px; margin: 12px 0 30px; color: var(--muted); line-height: 1.7; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .step { min-height: 176px; padding: 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(12, 25, 22, .45); }
+    .step-number { color: var(--green); font: 11px var(--mono); }
+    .step h3 { margin: 36px 0 8px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding: 20px 0 28px; border-top: 1px solid var(--line); color: var(--muted); font: 10px var(--mono); }
+
+    @media (max-width: 650px) {
+      .page { width: min(100% - 32px, 1050px); }
+      .topbar { min-height: 66px; }
+      .top-note { max-width: 125px; text-align: right; line-height: 1.5; }
+      .hero { padding: 76px 0 64px; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: 145px; }
+      .step h3 { margin-top: 22px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar page">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">D</span><span>DUKE'S COOL WEBSITE</span></div>
+    <span class="top-note">A LITTLE SOMETHING TO EXPLORE</span>
+  </header>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="welcome-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>WELCOME, EXPLORER</p>
+      <h1 id="welcome-title">Curiosity<br>looks good <span>on you.</span></h1>
+      <p class="intro">You made it. This site has more to see, so don't stop at the homepage—pick a page from the site navigation and follow whatever catches your eye.</p>
+      <a class="button" href="#explore">LET'S EXPLORE <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="explore" id="explore" aria-labelledby="explore-title">
+      <p class="section-label">01 // YOUR NEXT STEPS</p>
+      <h2 id="explore-title">There’s more beyond this page.</h2>
+      <p class="explore-copy">Use the navigation menu on the site to visit the other pages. Start anywhere, take your time, and come back whenever you’re ready for another look.</p>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01 / PICK A PAGE</span>
+          <h3>Choose your next stop</h3>
+          <p>Open the site menu and see what’s waiting there.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">02 / FOLLOW CURIOSITY</span>
+          <h3>Take a closer look</h3>
+          <p>Explore the topics, stories, and details that interest you.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">03 / KEEP EXPLORING</span>
+          <h3>There’s no wrong order</h3>
+          <p>Jump between pages and discover the site your own way.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page"><span>THANKS FOR STOPPING BY.</span><span>NOW GO EXPLORE ↗</span></footer>
+</body>
+</html>
