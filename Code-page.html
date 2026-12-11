@@ -1,10 +1,209 @@
-<div style="max-width:700px;margin:40px auto;padding:40px 24px;text-align:center;font-family:Arial,sans-serif;background:#f4f7fb;border-radius:16px;">
-  <h1 style="margin:0 0 12px;color:#172554;">Duke's Cool Website</h1>
-  <p style="margin:0 0 24px;color:#475569;">Visit the project repository on GitHub.</p>
-  <a
-    href="https://github.com/DukeTheCodr/Dukes-Cool-Website"
-    target="_blank"
-    rel="noopener noreferrer"
-    style="display:inline-block;padding:14px 22px;background:#2563eb;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;"
-  >View the GitHub repository</a>
+<style>
+  #repo-page {
+    --bg: #07110f;
+    --panel: #0c1916;
+    --ink: #e4f7eb;
+    --muted: #91aa9c;
+    --green: #83f2a6;
+    --orange: #ff9d67;
+    --line: rgba(168, 255, 208, .16);
+    position: relative;
+    isolation: isolate;
+    min-height: 590px;
+    overflow: hidden;
+    padding: 0 24px;
+    color: var(--ink);
+    background: radial-gradient(ellipse at 78% 8%, rgba(74, 173, 112, .14), transparent 34rem), var(--bg);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+
+  #repo-page * { box-sizing: border-box; }
+  #repo-page a { color: inherit; }
+  #repo-page::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(134, 255, 188, .025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(134, 255, 188, .025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    content: "";
+    pointer-events: none;
+  }
+
+  #repo-page .wrap { width: min(1050px, 100%); margin: 0 auto; }
+  #repo-page .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+  #repo-page .topbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  #repo-page .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    font: 600 12px "SFMono-Regular", Consolas, monospace;
+    letter-spacing: .1em;
+  }
+  #repo-page .brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--green);
+    color: var(--green);
+  }
+  #repo-page .top-note { color: var(--muted); font: 10px "SFMono-Regular", Consolas, monospace; letter-spacing: .08em; }
+  #repo-page .hero {
+    min-height: 520px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+    align-items: center;
+    gap: 60px;
+    padding: 70px 0;
+  }
+  #repo-page .eyebrow { color: var(--green); font: 11px "SFMono-Regular", Consolas, monospace; letter-spacing: .16em; }
+  #repo-page .dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+  }
+  #repo-page h1 {
+    max-width: 760px;
+    margin: 24px 0;
+    font-size: clamp(52px, 8vw, 88px);
+    line-height: .92;
+    letter-spacing: -.075em;
+  }
+  #repo-page h1 span { color: var(--green); }
+  #repo-page .intro { max-width: 590px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+  #repo-page .button {
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 16px;
+    padding: 0 18px;
+    border: 1px solid var(--green);
+    color: var(--bg);
+    background: var(--green);
+    font: 700 11px "SFMono-Regular", Consolas, monospace;
+    letter-spacing: .06em;
+    text-decoration: none;
+    transition: transform .2s, background .2s;
+  }
+  #repo-page .button:hover { transform: translateY(-2px); background: #adffc5; }
+  #repo-page .button:focus-visible, #repo-page a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+  #repo-page .button span { font-size: 17px; }
+
+  #repo-page .system-card {
+    border: 1px solid var(--line);
+    background: rgba(12, 25, 22, .78);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .22);
+  }
+  #repo-page .system-header {
+    height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font: 10px "SFMono-Regular", Consolas, monospace;
+  }
+  #repo-page .window-dot { width: 8px; height: 8px; border-radius: 50%; }
+  #repo-page .red { background: #ff7b67; }
+  #repo-page .yellow { background: #ffd66b; }
+  #repo-page .green { background: #73dda0; }
+  #repo-page .live { margin-left: auto; color: var(--green); }
+  #repo-page .system-body { min-height: 230px; padding: 24px; font: 12px/1.85 "SFMono-Regular", Consolas, monospace; overflow-wrap: anywhere; }
+  #repo-page .prompt { color: var(--green); }
+  #repo-page .output { margin: 4px 0 14px 18px; color: var(--orange); }
+  #repo-page .focus-list { margin: 4px 0 14px 18px; padding: 0; list-style: none; }
+  #repo-page .focus-list li::before { color: var(--green); content: "→ "; }
+  #repo-page .footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0 28px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font: 10px "SFMono-Regular", Consolas, monospace;
+    letter-spacing: .06em;
+  }
+
+  @media (max-width: 760px) {
+    #repo-page { padding: 0 16px; }
+    #repo-page .topbar { min-height: 66px; }
+    #repo-page .hero { grid-template-columns: 1fr; gap: 38px; min-height: auto; padding: 65px 0 58px; }
+    #repo-page .system-card { max-width: 520px; }
+    #repo-page .footer { flex-direction: column; }
+  }
+  @media (max-width: 480px) {
+    #repo-page .button { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #repo-page *, #repo-page *::before, #repo-page *::after { transition-duration: .01ms !important; }
+  }
+</style>
+
+<div id="repo-page">
+  <header class="topbar wrap">
+    <a class="brand" href="https://github.com/DukeTheCodr/Dukes-Cool-Website" target="_blank" rel="noopener noreferrer" aria-label="Open Duke's Cool Website repository on GitHub">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span>DUKE'S COOL WEBSITE</span>
+    </a>
+    <span class="top-note">PROJECT REPOSITORY // ONLINE</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="repo-title">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>CODE // PROJECT FILES</p>
+        <h1 id="repo-title">Ideas into<br><span>code.</span></h1>
+        <p class="intro">
+          Explore the code and pages behind Duke's Cool Website. Visit the project repository
+          to browse its files and follow along as the site grows.
+        </p>
+        <a class="button" href="https://github.com/DukeTheCodr/Dukes-Cool-Website" target="_blank" rel="noopener noreferrer">
+          VIEW THE PROJECT ON GITHUB <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <aside class="system-card" aria-label="Repository information">
+        <div class="system-header">
+          <span class="window-dot red" aria-hidden="true"></span>
+          <span class="window-dot yellow" aria-hidden="true"></span>
+          <span class="window-dot green" aria-hidden="true"></span>
+          <span>github.com</span>
+          <span class="live">● ONLINE</span>
+        </div>
+        <div class="system-body">
+          <p><span class="prompt">duke@website:~$</span> open repository</p>
+          <p class="output">DukeTheCodr / Dukes-Cool-Website</p>
+          <p><span class="prompt">duke@website:~$</span> project includes</p>
+          <ul class="focus-list">
+            <li>Website pages</li>
+            <li>Cybersecurity learning</li>
+            <li>Code and experiments</li>
+          </ul>
+          <p><span class="prompt">duke@website:~$</span> status: <span class="prompt">building</span></p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>DUKE'S COOL WEBSITE // CODE PAGE</span>
+    <span>LEARN. BUILD. STAY CURIOUS. ↗</span>
+  </footer>
 </div>
