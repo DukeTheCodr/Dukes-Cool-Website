@@ -1,1 +1,10 @@
-
+<div style="max-width:700px;margin:40px auto;padding:40px 24px;text-align:center;font-family:Arial,sans-serif;background:#f4f7fb;border-radius:16px;">
+  <h1 style="margin:0 0 12px;color:#172554;">Duke's Cool Website</h1>
+  <p style="margin:0 0 24px;color:#475569;">Visit the project repository on GitHub.</p>
+  <a
+    href="https://github.com/DukeTheCodr/Dukes-Cool-Website"
+    target="_blank"
+    rel="noopener noreferrer"
+    style="display:inline-block;padding:14px 22px;background:#2563eb;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;"
+  >View the GitHub repository</a>
+</div>
