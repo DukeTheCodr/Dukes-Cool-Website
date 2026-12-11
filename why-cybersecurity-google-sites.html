@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Cybersecurity? | Duke's Cool Website</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07110f;
+      --panel: #0c1916;
+      --ink: #e4f7eb;
+      --muted: #91aa9c;
+      --green: #83f2a6;
+      --orange: #ff9d67;
+      --line: rgba(168, 255, 208, .16);
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 78% 8%, rgba(74, 173, 112, .14), transparent 34rem), var(--bg);
+      font-family: var(--sans);
+    }
+    a { color: inherit; }
+    .page { width: min(1050px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font: 600 12px var(--mono);
+      letter-spacing: .1em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--green);
+      color: var(--green);
+    }
+    nav { display: flex; gap: 22px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font: 10px var(--mono);
+      letter-spacing: .08em;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--green); }
+    a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+
+    .hero {
+      padding: 82px 0 74px;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow, .section-label {
+      color: var(--green);
+      font: 11px var(--mono);
+      letter-spacing: .15em;
+    }
+    .eyebrow { margin: 0 0 22px; }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: .96;
+      letter-spacing: -.07em;
+    }
+    h1 span { color: var(--green); }
+    .hero-copy {
+      max-width: 720px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.75;
+    }
+    .contents {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .contents a {
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font: 10px var(--mono);
+      letter-spacing: .06em;
+      text-decoration: none;
+    }
+    .contents a:hover { border-color: var(--green); color: var(--green); }
+
+    .section { padding: 62px 0; border-bottom: 1px solid var(--line); }
+    .section-label { margin: 0 0 16px; }
+    h2 {
+      max-width: 750px;
+      margin: 0 0 18px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+    .section-copy {
+      max-width: 720px;
+      margin: 0 0 30px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .card {
+      min-height: 205px;
+      padding: 22px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 25, 22, .55);
+    }
+    .card-number { color: var(--green); font: 10px var(--mono); }
+    .card h3 { margin: 32px 0 10px; font-size: 20px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .path-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .path-list li {
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      background: rgba(12, 25, 22, .55);
+      line-height: 1.6;
+    }
+    .path-list strong { color: var(--green); }
+    .callout {
+      padding: 24px;
+      border-left: 2px solid var(--orange);
+      background: rgba(255, 157, 103, .06);
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .callout strong { color: var(--ink); }
+    .steps { counter-reset: step; }
+    .step {
+      position: relative;
+      margin: 0;
+      padding: 18px 18px 18px 58px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      line-height: 1.7;
+      counter-increment: step;
+    }
+    .step::before {
+      position: absolute;
+      left: 18px;
+      color: var(--green);
+      font: 11px var(--mono);
+      content: "0" counter(step);
+    }
+    .step strong { color: var(--ink); }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0 30px;
+      color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: .06em;
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 32px, 1050px); }
+      nav { display: none; }
+      .topbar { min-height: 66px; }
+      .hero { padding: 62px 0 56px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+      .card h3 { margin-top: 22px; }
+      .path-list { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar page">
+    <a class="brand" href="#top" aria-label="Duke's Cool Website home">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span>DUKE'S COOL WEBSITE</span>
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#why">WHY CYBER?</a>
+      <a href="#careers">CAREER PATHS</a>
+      <a href="#start">GET STARTED</a>
+    </nav>
+  </header>
+
+  <main class="page" id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>CYBERSECURITY // PEOPLE, PROBLEMS, PURPOSE</p>
+      <h1 id="page-title">Why choose <span>cybersecurity?</span></h1>
+      <p class="hero-copy">
+        Cybersecurity is about helping people and organizations use technology more safely.
+        It brings together curiosity, problem-solving, and responsible choices to protect
+        information, devices, and the services people rely on.
+      </p>
+      <div class="contents" aria-label="Jump to a section">
+        <a href="#why">WHY IT MATTERS ↓</a>
+        <a href="#careers">CAREER PATHS ↓</a>
+        <a href="#fit">IS IT FOR YOU? ↓</a>
+        <a href="#start">HOW TO BEGIN ↓</a>
+      </div>
+    </section>
+
+    <section class="section" id="why" aria-labelledby="why-title">
+      <p class="section-label">01 // WHY IT MATTERS</p>
+      <h2 id="why-title">Technology works better when people can trust it.</h2>
+      <p class="section-copy">
+        We use digital tools for learning, communication, creativity, health, and work.
+        Cybersecurity helps reduce risks and keep those tools dependable. The work is not
+        only about computers: clear communication, teamwork, and good judgment matter too.
+      </p>
+      <div class="cards">
+        <article class="card">
+          <span class="card-number">01 / REAL-WORLD IMPACT</span>
+          <h3>Help protect people</h3>
+          <p>Good security practices can help safeguard personal information, accounts, and important services.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">02 / CONSTANT CURIOSITY</span>
+          <h3>Keep learning</h3>
+          <p>Technology changes, so there is always something new to understand, practice, and improve.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">03 / MANY STRENGTHS</span>
+          <h3>Use different skills</h3>
+          <p>Cybersecurity needs technical thinking alongside writing, planning, teamwork, and explaining ideas clearly.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="careers" aria-labelledby="careers-title">
+      <p class="section-label">02 // CAREER PATHS</p>
+      <h2 id="careers-title">There is more than one way to contribute.</h2>
+      <p class="section-copy">
+        Cybersecurity is a broad field. Roles differ by organization, experience, and location,
+        but these examples show some directions people explore.
+      </p>
+      <ul class="path-list">
+        <li><strong>Security operations:</strong> Help monitor systems and investigate unusual activity.</li>
+        <li><strong>Security engineering:</strong> Design and improve safeguards in technology.</li>
+        <li><strong>Digital forensics:</strong> Carefully examine digital evidence and document findings.</li>
+        <li><strong>Governance and risk:</strong> Help teams understand risks, policies, and responsibilities.</li>
+        <li><strong>Security education:</strong> Teach people safer habits and make guidance understandable.</li>
+        <li><strong>Privacy and assurance:</strong> Review how information is handled and whether protections work as intended.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="fit" aria-labelledby="fit-title">
+      <p class="section-label">03 // IS IT FOR YOU?</p>
+      <h2 id="fit-title">You do not need to know everything to begin.</h2>
+      <p class="section-copy">
+        Cybersecurity could be a good fit if you enjoy asking questions, solving puzzles,
+        learning from mistakes, and helping others. Patience and integrity are just as
+        important as technical skills. You can start with beginner-friendly foundations
+        and build confidence over time.
+      </p>
+      <div class="callout">
+        <strong>A responsible mindset comes first.</strong> Security learning should respect
+        privacy, permission, and the law. Practice only with systems you own or have clear
+        authorization to use.
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <p class="section-label">04 // HOW TO BEGIN</p>
+      <h2 id="start-title">Build strong foundations, one step at a time.</h2>
+      <div class="steps">
+        <p class="step"><strong>Learn the basics:</strong> Get familiar with how computers, operating systems, networks, and the web work.</p>
+        <p class="step"><strong>Practice everyday safety:</strong> Use unique passwords, multi-factor authentication, updates, and careful sharing habits.</p>
+        <p class="step"><strong>Try small projects:</strong> Write a simple program, document a security checklist, or explore a learning activity designed for beginners.</p>
+        <p class="step"><strong>Keep notes and ask why:</strong> Explain what you learn in your own words and identify what you want to understand next.</p>
+        <p class="step"><strong>Stay ethical:</strong> Get explicit permission before testing or accessing any device, account, network, or data.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    <span>DUKE'S COOL WEBSITE // CYBERSECURITY LEARNING</span>
+    <span>LEARN RESPONSIBLY. HELP PEOPLE. STAY CURIOUS.</span>
+  </footer>
+</body>
+</html>
