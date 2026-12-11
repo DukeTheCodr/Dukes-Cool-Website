@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is Cybersecurity? | Duke's Cool Website</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07110f;
+      --panel: #0c1916;
+      --ink: #e4f7eb;
+      --muted: #91aa9c;
+      --green: #83f2a6;
+      --orange: #ff9d67;
+      --line: rgba(168, 255, 208, .16);
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: radial-gradient(ellipse at 78% 8%, rgba(74, 173, 112, .14), transparent 34rem), var(--bg);
+      font-family: var(--sans);
+    }
+    a { color: inherit; }
+    .page { width: min(1050px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font: 600 12px var(--mono);
+      letter-spacing: .1em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--green);
+      color: var(--green);
+    }
+    nav { display: flex; gap: 22px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font: 10px var(--mono);
+      letter-spacing: .08em;
+    }
+    nav a:hover, nav a:focus-visible, .jump-links a:hover { color: var(--green); }
+    a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+
+    .hero { padding: 82px 0 74px; border-bottom: 1px solid var(--line); }
+    .eyebrow, .section-label {
+      color: var(--green);
+      font: 11px var(--mono);
+      letter-spacing: .15em;
+    }
+    .eyebrow { margin: 0 0 22px; }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-size: clamp(48px, 8vw, 88px);
+      line-height: .96;
+      letter-spacing: -.07em;
+    }
+    h1 span { color: var(--green); }
+    .hero-copy {
+      max-width: 740px;
+      margin: 26px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.75;
+    }
+    .jump-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .jump-links a {
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font: 10px var(--mono);
+      letter-spacing: .06em;
+      text-decoration: none;
+    }
+
+    .section { padding: 62px 0; border-bottom: 1px solid var(--line); }
+    .section-label { margin: 0 0 16px; }
+    h2 {
+      max-width: 760px;
+      margin: 0 0 18px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+    .section-copy {
+      max-width: 740px;
+      margin: 0 0 30px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .definition {
+      padding: 24px;
+      border-left: 2px solid var(--green);
+      background: rgba(12, 25, 22, .72);
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.75;
+    }
+    .definition strong { color: var(--green); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .card {
+      min-height: 205px;
+      padding: 22px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 25, 22, .55);
+    }
+    .card-number { color: var(--green); font: 10px var(--mono); }
+    .card h3 { margin: 30px 0 10px; font-size: 20px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .examples {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .examples li {
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: rgba(12, 25, 22, .55);
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .examples strong { color: var(--green); }
+    .callout {
+      padding: 24px;
+      border-left: 2px solid var(--orange);
+      background: rgba(255, 157, 103, .06);
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .callout strong { color: var(--ink); }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0 30px;
+      color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: .06em;
+    }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 32px, 1050px); }
+      nav { display: none; }
+      .topbar { min-height: 66px; }
+      .hero { padding: 62px 0 56px; }
+      .cards, .examples { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+      .card h3 { margin-top: 22px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="topbar page">
+    <a class="brand" href="#top" aria-label="Duke's Cool Website home">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span>DUKE'S COOL WEBSITE</span>
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#definition">THE BASICS</a>
+      <a href="#goals">CORE GOALS</a>
+      <a href="#examples">EVERYDAY EXAMPLES</a>
+    </nav>
+  </header>
+
+  <main class="page" id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>CYBERSECURITY // A BEGINNER'S GUIDE</p>
+      <h1 id="page-title">What is <span>cybersecurity?</span></h1>
+      <p class="hero-copy">
+        We use connected technology every day to learn, talk, create, and get things done.
+        Cybersecurity helps protect the devices, accounts, information, and services that make
+        those activities possible.
+      </p>
+      <div class="jump-links" aria-label="Jump to a section">
+        <a href="#definition">THE BASICS ↓</a>
+        <a href="#goals">CORE GOALS ↓</a>
+        <a href="#examples">EVERYDAY EXAMPLES ↓</a>
+        <a href="#remember">REMEMBER ↓</a>
+      </div>
+    </section>
+
+    <section class="section" id="definition" aria-labelledby="definition-title">
+      <p class="section-label">01 // THE BASICS</p>
+      <h2 id="definition-title">Keeping digital life safer.</h2>
+      <div class="definition">
+        <strong>Cybersecurity</strong> is the practice of protecting computers, networks,
+        programs, and data from unauthorized access, damage, disruption, or misuse. It combines
+        technology with thoughtful decisions, clear rules, and people working together.
+      </div>
+    </section>
+
+    <section class="section" id="goals" aria-labelledby="goals-title">
+      <p class="section-label">02 // THREE IMPORTANT GOALS</p>
+      <h2 id="goals-title">Protect information in three ways.</h2>
+      <p class="section-copy">
+        Security teams often describe three fundamental goals. Together, they help keep
+        information private, trustworthy, and available when it is needed.
+      </p>
+      <div class="cards">
+        <article class="card">
+          <span class="card-number">01 / CONFIDENTIALITY</span>
+          <h3>Keep it private</h3>
+          <p>Make sure information is seen only by people who are allowed to access it.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">02 / INTEGRITY</span>
+          <h3>Keep it accurate</h3>
+          <p>Help prevent information from being changed, damaged, or deleted without permission.</p>
+        </article>
+        <article class="card">
+          <span class="card-number">03 / AVAILABILITY</span>
+          <h3>Keep it working</h3>
+          <p>Help ensure people can use systems and information when they legitimately need them.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="examples" aria-labelledby="examples-title">
+      <p class="section-label">03 // EVERYDAY EXAMPLES</p>
+      <h2 id="examples-title">Small choices make a difference.</h2>
+      <p class="section-copy">
+        Cybersecurity is not just something experts do at work. Everyday habits can help
+        protect your accounts and the people you communicate with.
+      </p>
+      <ul class="examples">
+        <li><strong>Use unique passwords:</strong> A different strong password for each account limits the impact if one password is exposed.</li>
+        <li><strong>Turn on multi-factor authentication:</strong> It adds another check to help protect an account.</li>
+        <li><strong>Install updates:</strong> Updates often include fixes that help keep devices and apps safer.</li>
+        <li><strong>Pause before clicking:</strong> Check unexpected messages and links carefully before sharing information or opening attachments.</li>
+        <li><strong>Back up important files:</strong> A separate backup can help you recover data if a device fails or files are lost.</li>
+        <li><strong>Share thoughtfully:</strong> Limit personal information to what is needed and choose privacy settings carefully.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="remember" aria-labelledby="remember-title">
+      <p class="section-label">04 // REMEMBER</p>
+      <h2 id="remember-title">Security is everyone’s responsibility.</h2>
+      <p class="section-copy">
+        No single tool can prevent every problem. Good cybersecurity uses layers of protection,
+        ongoing learning, and responsible choices. If you are learning about security, practice
+        only with systems you own or have clear permission to use.
+      </p>
+      <div class="callout">
+        <strong>In short:</strong> Cybersecurity helps people protect technology and information
+        so they can use digital services more safely and reliably.
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    <span>DUKE'S COOL WEBSITE // CYBERSECURITY LEARNING</span>
+    <span>LEARN RESPONSIBLY. STAY CURIOUS.</span>
+  </footer>
+</body>
+</html>
