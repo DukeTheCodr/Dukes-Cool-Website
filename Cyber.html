@@ -1,1 +1,276 @@
+The referenced `Cyber.html` is empty, so I matched the dark, terminal-inspired green design from the rest of the site. Paste this self-contained HTML into Google Sites via **Insert → Embed → Embed code**.
 
+```html
+<style>
+  #cyber-page {
+    --bg: #07110f;
+    --panel: #0c1916;
+    --ink: #dff7ea;
+    --muted: #8aa79b;
+    --green: #79f2a3;
+    --orange: #ff9d67;
+    --line: rgba(168, 255, 208, .16);
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 75% 4%, rgba(56, 152, 105, .15), transparent 34rem),
+      var(--bg);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
+    padding: 0 24px;
+  }
+
+  #cyber-page * { box-sizing: border-box; }
+  #cyber-page a { color: inherit; }
+  #cyber-page .wrap { width: min(1050px, 100%); margin: 0 auto; }
+
+  #cyber-page .topbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  #cyber-page .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font: 600 12px Consolas, monospace;
+    letter-spacing: .1em;
+  }
+
+  #cyber-page .brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--green);
+    color: var(--green);
+  }
+
+  #cyber-page .top-note,
+  #cyber-page .eyebrow,
+  #cyber-page .section-label,
+  #cyber-page .tag,
+  #cyber-page .footer {
+    font-family: Consolas, "Courier New", monospace;
+  }
+
+  #cyber-page .top-note { color: var(--muted); font-size: 10px; letter-spacing: .09em; }
+  #cyber-page .hero { padding: clamp(64px, 11vw, 112px) 0 76px; }
+  #cyber-page .eyebrow { color: var(--green); font-size: 11px; letter-spacing: .16em; }
+  #cyber-page .dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+  }
+
+  #cyber-page h1 {
+    max-width: 850px;
+    margin: 25px 0 20px;
+    font-size: clamp(54px, 10vw, 106px);
+    line-height: .92;
+    letter-spacing: -.075em;
+  }
+
+  #cyber-page h1 span { color: var(--green); }
+  #cyber-page .intro { max-width: 650px; color: var(--muted); font-size: 17px; line-height: 1.8; }
+
+  #cyber-page .button {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 18px;
+    padding: 0 18px;
+    border: 1px solid var(--green);
+    color: var(--bg);
+    background: var(--green);
+    font: 700 11px Consolas, monospace;
+    letter-spacing: .06em;
+    text-decoration: none;
+  }
+
+  #cyber-page .button:hover { background: #adffc5; }
+  #cyber-page .button span { font-size: 17px; }
+
+  #cyber-page .status-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    padding: 16px 0;
+    border-block: 1px solid var(--line);
+    color: var(--muted);
+    background: rgba(121, 242, 163, .025);
+    font: 10px Consolas, monospace;
+    letter-spacing: .08em;
+  }
+
+  #cyber-page .status-strip strong { color: var(--green); font-weight: 500; }
+  #cyber-page .section { padding: 74px 0; }
+  #cyber-page .section-label { margin: 0 0 18px; color: var(--green); font-size: 11px; letter-spacing: .14em; }
+  #cyber-page h2 { margin: 0 0 14px; font-size: clamp(32px, 6vw, 54px); letter-spacing: -.055em; }
+  #cyber-page .section-copy { max-width: 650px; margin: 0 0 30px; color: var(--muted); line-height: 1.7; }
+
+  #cyber-page .course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  #cyber-page .course {
+    min-height: 205px;
+    padding: 23px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: rgba(12, 25, 22, .58);
+  }
+
+  #cyber-page .course:hover { background: rgba(121, 242, 163, .055); }
+  #cyber-page .course-top { display: flex; justify-content: space-between; gap: 12px; }
+  #cyber-page .course-index { color: var(--green); font: 11px Consolas, monospace; }
+  #cyber-page .tag { color: var(--orange); font-size: 9px; letter-spacing: .08em; }
+  #cyber-page h3 { margin: 33px 0 9px; font-size: 21px; }
+  #cyber-page .course p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+  #cyber-page .milestones { padding: 27px; border: 1px solid var(--line); background: rgba(12, 25, 22, .65); }
+  #cyber-page .milestone-line { margin: 0; color: var(--muted); font: 13px/2 Consolas, monospace; }
+  #cyber-page .milestone-line strong { color: var(--green); font-weight: 500; }
+  #cyber-page .closing { padding: 48px 0; border-top: 1px solid var(--line); text-align: center; }
+  #cyber-page .closing p { color: var(--muted); line-height: 1.7; }
+  #cyber-page .footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 0 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .06em;
+  }
+
+  @media (max-width: 620px) {
+    #cyber-page { padding: 0 16px; }
+    #cyber-page .topbar { min-height: 66px; }
+    #cyber-page .top-note { max-width: 115px; text-align: right; line-height: 1.5; }
+    #cyber-page .hero { padding: 65px 0 58px; }
+    #cyber-page .course-grid { grid-template-columns: 1fr; }
+    #cyber-page .course { min-height: 170px; }
+    #cyber-page .footer { flex-direction: column; }
+  }
+</style>
+
+<div id="cyber-page">
+  <header class="topbar wrap">
+    <div class="brand">
+      <span class="brand-mark">D</span>
+      <span>DUKE // CYBER</span>
+    </div>
+    <span class="top-note">LEARNING LOG: COMPLETE</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow"><span class="dot"></span>CYBERSECURITY LEARNING LOG</p>
+      <h1>Learning to<br>think <span>securely.</span></h1>
+      <p class="intro">
+        A collection of cybersecurity and coding learning experiences I’ve completed.
+        Each one helped me explore technology, practice problem-solving, and build my skills.
+      </p>
+      <a class="button" href="#completed">VIEW COMPLETED WORK <span>↓</span></a>
+    </section>
+
+    <div class="status-strip" aria-label="Learning status">
+      <span><strong>STATUS:</strong> COMPLETED</span>
+      <span><strong>FOCUS:</strong> CYBERSECURITY + CODING</span>
+      <span><strong>NEXT STEP:</strong> KEEP LEARNING</span>
+    </div>
+
+    <section class="section" id="completed">
+      <p class="section-label">01 // COMPLETED LEARNING</p>
+      <h2>My learning path.</h2>
+      <p class="section-copy">
+        These courses and activities gave me different ways to learn about digital
+        safety, computing, and creating with technology.
+      </p>
+
+      <div class="course-grid">
+        <article class="course">
+          <div class="course-top">
+            <span class="course-index">01 / CODEHS</span>
+            <span class="tag">COMPLETED</span>
+          </div>
+          <h3>CodeHS</h3>
+          <p>Completed sections 1.1–7.0, building my coding knowledge step by step.</p>
+        </article>
+
+        <article class="course">
+          <div class="course-top">
+            <span class="course-index">02 / CREATICODE</span>
+            <span class="tag">COMPLETED</span>
+          </div>
+          <h3>CreatiCode</h3>
+          <p>Explored coding and creative computing through hands-on activities.</p>
+        </article>
+
+        <article class="course">
+          <div class="course-top">
+            <span class="course-index">03 / SWIFT PLAYGROUNDS</span>
+            <span class="tag">COMPLETED</span>
+          </div>
+          <h3>Swift Playgrounds</h3>
+          <p>Completed sections 1.1–6.0 while practicing programming with Swift.</p>
+        </article>
+
+        <article class="course">
+          <div class="course-top">
+            <span class="course-index">04 / BRAINPOP</span>
+            <span class="tag">COMPLETED</span>
+          </div>
+          <h3>BrainPOP</h3>
+          <p>Completed cybersecurity learning activities and explored digital safety topics.</p>
+        </article>
+
+        <article class="course">
+          <div class="course-top">
+            <span class="course-index">05 / EDPUZZLE</span>
+            <span class="tag">COMPLETED</span>
+          </div>
+          <h3>Edpuzzle</h3>
+          <p>Finished cybersecurity-related video lessons and their learning activities.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="section-label">02 // SKILLS IN PROGRESS</p>
+      <h2>What I’m building.</h2>
+      <p class="section-copy">
+        My completed work is a starting point for continued learning and responsible
+        use of technology.
+      </p>
+      <div class="milestones">
+        <p class="milestone-line"><strong>&gt;</strong> Practicing coding and computational thinking</p>
+        <p class="milestone-line"><strong>&gt;</strong> Learning how to stay safer online</p>
+        <p class="milestone-line"><strong>&gt;</strong> Exploring how technology works</p>
+        <p class="milestone-line"><strong>&gt;</strong> Using digital tools thoughtfully and responsibly</p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="eyebrow">SYSTEM STATUS: STILL LEARNING</p>
+      <h2>Curiosity keeps<br><span style="color: var(--green);">the system running.</span></h2>
+      <p>Every completed lesson is another step toward understanding technology better.</p>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>DUKE // CYBERSECURITY LEARNING</span>
+    <span>LEARN. BUILD. STAY CURIOUS. ↗</span>
+  </footer>
+</div>
